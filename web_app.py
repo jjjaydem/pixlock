@@ -734,5 +734,17 @@ def create_app() -> web.Application:
 
 
 if __name__ == "__main__":
-    threading.Timer(1.0, lambda: webbrowser.open("http://127.0.0.1:8765")).start()
-    web.run_app(create_app(), host="127.0.0.1", port=8765)
+    import os
+
+    port = int(os.environ.get("PORT", 8765))
+
+    threading.Timer(
+        1.0,
+        lambda: webbrowser.open(f"http://127.0.0.1:{port}")
+    ).start()
+
+    web.run_app(
+        create_app(),
+        host="0.0.0.0",
+        port=port
+    )
